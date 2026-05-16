@@ -1,0 +1,32 @@
+{% extends "gallery/base.html" %}
+{% block title %}Sélection — {{ event.name }}{% endblock %}
+{% block content %}
+<section class="selected-section">
+  <div class="container selected-header">
+    <div>
+      <p class="breadcrumb"><a href="{% if access_token %}{% url 'gallery:client_gallery' access_token %}{% else %}{% url 'gallery:event_gallery' event.slug %}{% endif %}">Galerie</a> / <span>Ma sélection</span></p>
+      <h2>Photos sélectionnées</h2>
+      <p class="selected-meta">{{ event.name }} — {{ photos|length }} photo{% if photos|length > 1 %}s{% endif %}</p>
+    </div>
+    <div class="selected-actions">
+      <a href="{% if access_token %}{% url 'gallery:export_selected_token' access_token %}{% else %}{% url 'gallery:export_selected' event.slug %}{% endif %}" class="btn btn--dark">Télécharger ZIP</a>
+      <a href="{% if access_token %}{% url 'gallery:client_gallery' access_token %}{% else %}{% url 'gallery:event_gallery' event.slug %}{% endif %}" class="btn btn--outline-dark">Retour à la galerie</a>
+    </div>
+  </div>
+
+  {% if photos %}
+  <div class="gallery-grid selected-grid">
+    {% for photo in photos %}
+      <div class="gallery-item selected">
+        <img loading="lazy" src="{{ photo.thumbnail.url|default:photo.image.url }}" alt="Photo {{ photo.id }}" />
+      </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state selected-empty">
+    <p>Aucune photo sélectionnée pour le moment.</p>
+    <a href="{% if access_token %}{% url 'gallery:client_gallery' access_token %}{% else %}{% url 'gallery:event_gallery' event.slug %}{% endif %}" class="btn btn--gold mt-3">Retour à la galerie</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "gallery/base.html" %}
+{% load static %}
+{% block title %}Télécharger des photos — {{ event.name }}{% endblock %}
+{% block content %}
+<section class="form-section">
+  <div class="container">
+    <div class="upload-card">
+      <div class="upload-header">
+        <div>
+          <p class="breadcrumb"><a href="{% url 'gallery:event_detail' event.slug %}">Événement</a> / <span>Upload</span></p>
+          <h2>Télécharger des photos pour {{ event.name }}</h2>
+          <p>Glissez-déposez vos images ou sélectionnez-les depuis votre ordinateur.</p>
+          <div class="cloudinary-info">
+            <strong>Cloudinary activé</strong> — les images seront stockées directement dans le cloud.
+          </div>
+        </div>
+      </div>
+
+      <form method="post" enctype="multipart/form-data" id="upload-form">
+        {% csrf_token %}
+        <div id="dropzone" class="dropzone">
+          <div class="dropzone-icon">📤</div>
+          <h3>Glissez vos photos ici</h3>
+          <p>ou cliquez pour parcourir — plusieurs fichiers sont acceptés</p>
+          <input type="file" name="images" id="id_images" multiple accept="image/*" class="file-input" />
+          <button type="button" class="btn btn--outline-dark" id="browse-btn">Parcourir</button>
+        </div>
+
+        <div id="preview" class="upload-preview-grid"></div>
+
+        <div id="upload-progress" class="progress-bar-wrapper hidden">
+          <div id="upload-progress-bar" class="progress-bar" style="width: 0%">0%</div>
+        </div>
+        <div id="upload-status" class="upload-status"></div>
+
+        <div class="form-actions mt-3">
+          <button type="submit" class="btn btn--gold">Télécharger</button>
+          <a href="{% url 'gallery:event_detail' event.slug %}" class="btn btn--white">Annuler</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'gallery/js/upload.js' %}"></script>
+{% endblock %}

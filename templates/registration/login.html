@@ -1,0 +1,39 @@
+{% extends "gallery/base.html" %}
+{% load static %}
+
+{% block title %}Connexion — La Maison Marvellous{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+  <div class="container auth-card">
+    <h1>Connexion</h1>
+    <p>Veuillez vous connecter pour gérer vos événements et partager les galeries.</p>
+
+    {% if form.errors %}
+    <div class="alert alert-danger">
+      Merci de vérifier vos informations de connexion.
+    </div>
+    {% endif %}
+
+    <form method="post" action="">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="id_username">Nom d'utilisateur</label>
+        {{ form.username }}
+      </div>
+      <div class="form-group">
+        <label for="id_password">Mot de passe</label>
+        {{ form.password }}
+      </div>
+      {% if next %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% endif %}
+      <button type="submit" class="btn btn-primary">Se connecter</button>
+    </form>
+
+    <p class="mt-3">
+      <a href="/">Retour à l'accueil</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

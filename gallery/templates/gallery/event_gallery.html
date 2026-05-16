@@ -1,0 +1,52 @@
+{% extends "gallery/base.html" %}
+{% load static %}
+
+{% block title %}Galerie Privée - {{ event.name }}{% endblock %}
+
+{% block content %}
+<section class="client-header">
+  <div class="container">
+    <h1 class="client-title">{{ event.name }}</h1>
+    <p class="client-subtitle">{{ event.client_name }} • {{ event.event_date|date:"d F Y" }}</p>
+    <div class="client-badge">🔒 Galerie privée</div>
+    <div class="client-actions mt-3">
+      <a href="{% url 'gallery:event_detail' event.slug %}" class="btn btn-outline-dark">Retour à l'événement</a>
+      <a href="{% if access_token %}{% url 'gallery:client_selected' access_token %}{% else %}{% url 'gallery:event_selected' event.slug %}{% endif %}" class="btn btn-outline-success">Voir la sélection</a>
+    </div>
+  </div>
+</section>
+
+<section class="client-toolbar">
+  <div class="container">
+    <div class="client-toolbar-content">
+      <div class="selected-counter"><span id="selected-count" data-total-selected="{{ event.selected_count }}">{{ event.selected_count }} sélectionnée{% if event.selected_count|default:0 > 1 %}s{% endif %}</span></div>
+      <div class="client-actions">
+        <button class="btn btn-outline" id="selectAll">Tout sélectionner</button>
+        <button class="btn btn-outline" id="clearSelection">Tout désélectionner</button>
+        <button class="btn btn-primary" id="confirm-selection-btn" disabled data-url="{% if access_token %}{% url 'gallery:confirm_selection_token' access_token %}{% else %}{% url 'gallery:confirm_selection' event.slug %}{% endif %}">
+          ✅ Valider ma sélection (<span id="selCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="client-gallery">
+  <div class="container" id="gallery-content">
+    {% include "gallery/partials/event_gallery_grid.html" %}
+  </div>
+</section>
+
+<section class="client-footer">
+  <div class="container">
+    <p>Pour commander des tirages ou partager, contactez-nous directement.</p>
+    <div class="client-footer__actions">
+      <a href="{% url 'gallery:home' %}" class="btn btn-outline">← Retourner sur notre site</a>
+      <a href="https://wa.me/237687497076?text=Bonjour%20La%20Maison%20Marvellous%2C%20j'ai%20consulté%20la%20galerie%20de%20mon%20événement%20et%20j'aimerais%20discuter%20des%20prochaines%20étapes." class="btn btn-primary" target="_blank">
+        📱 Contacter sur WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

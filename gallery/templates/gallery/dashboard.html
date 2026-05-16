@@ -1,0 +1,69 @@
+{% extends "gallery/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="mb-1">Photographer Dashboard</h2>
+    <p class="text-muted">Quick overview of your event and selection activity.</p>
+  </div>
+  <a href="{% url 'gallery:event_list' %}" class="btn btn-outline-dark">Manage Events</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-12 col-md-4">
+    <div class="card shadow-sm border-0 p-4 h-100">
+      <h5>Total Events</h5>
+      <p class="display-6 fw-bold mb-0">{{ total_events }}</p>
+    </div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="card shadow-sm border-0 p-4 h-100">
+      <h5>Total Photos</h5>
+      <p class="display-6 fw-bold mb-0">{{ total_photos }}</p>
+    </div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="card shadow-sm border-0 p-4 h-100">
+      <h5>Selected Photos</h5>
+      <p class="display-6 fw-bold mb-0">{{ total_selected }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mt-3">
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm border-0 p-4 h-100">
+      <h5 class="mb-3">Recent Events</h5>
+      <ul class="list-group list-group-flush">
+        {% for event in recent_events %}
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+          <div>
+            <strong>{{ event.name }}</strong>
+            <div class="small text-muted">{{ event.client_name }} • {{ event.event_date }}</div>
+          </div>
+          <span class="badge bg-secondary rounded-pill">{{ event.photo_count }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm border-0 p-4 h-100">
+      <h5 class="mb-3">Top Selected Events</h5>
+      <ul class="list-group list-group-flush">
+        {% for event in top_events %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ event.name }}</strong>
+            <div class="small text-muted">{{ event.client_name }}</div>
+          </div>
+          <span class="badge bg-success rounded-pill">{{ event.selected }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

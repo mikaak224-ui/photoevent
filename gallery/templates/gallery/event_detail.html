@@ -1,0 +1,37 @@
+{% extends "gallery/base.html" %}
+{% block title %}{{ event.name }} — La Maison Marvellous{% endblock %}
+{% block content %}
+<section class="event-detail-header">
+  <div class="container event-detail-grid">
+    <div>
+      <p class="breadcrumb"><a href="{% url 'gallery:event_list' %}">Événements</a> / <span>{{ event.name }}</span></p>
+      <h1>{{ event.name }}</h1>
+      <p class="event-meta">{{ event.client_name }} • {{ event.event_date|date:"d F Y" }}</p>
+    </div>
+    <div class="event-stats">
+      <div class="stat-card event-stat">
+        <span class="stat-value">{{ event.photo_count }}</span>
+        <span class="stat-label">Photos</span>
+      </div>
+      <div class="stat-card event-stat">
+        <span class="stat-value">{{ event.selected_count }}</span>
+        <span class="stat-label">Sélectionnées</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="event-detail-actions">
+  <div class="container event-actions-grid">
+    <a href="{% url 'gallery:event_upload' event.slug %}" class="btn btn--dark">Télécharger des photos</a>
+    <a href="{% url 'gallery:event_gallery' event.slug %}" class="btn btn--outline-dark">Ouvrir la galerie</a>
+    <a href="{% url 'gallery:event_selected' event.slug %}" class="btn btn--outline-success">Photos sélectionnées</a>
+  </div>
+  {% if request.user.is_staff and event.access_token %}
+  <div class="event-link-card">
+    <p>Lien client privé :</p>
+    <a href="{{ request.scheme }}://{{ request.get_host }}{{ event.get_access_url }}">{{ request.scheme }}://{{ request.get_host }}{{ event.get_access_url }}</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% if page_obj.object_list %}
+
+<div class="gallery-grid" id="gallery-app" data-event-slug="{{ event.slug }}" data-event-token="{{ access_token|default:'' }}">
+
+    {% for photo in page_obj.object_list %}
+
+    <div
+        class="photo-card {% if photo.is_selected %}selected{% endif %}"
+        data-photo-id="{{ photo.id }}"
+    >
+
+        <!-- IMAGE -->
+        <img
+            src="{% if photo.thumbnail %}{{ photo.thumbnail.url }}{% else %}{{ photo.image.url }}{% endif %}"
+            data-full="{{ photo.image.url }}"
+            alt="Photo {{ photo.id }}"
+            class="gallery-image"
+            loading="lazy"
+            decoding="async"
+        >
+
+        <!-- GREEN CHECK -->
+        <div class="selection-badge{% if photo.is_selected %} active{% endif %}">
+            ✓
+        </div>
+
+        <!-- BUTTON -->
+        <button
+            class="select-btn {% if photo.is_selected %}active{% endif %}"
+            type="button"
+        >
+            {% if photo.is_selected %}
+                Sélectionné
+            {% else %}
+                Sélectionner
+            {% endif %}
+        </button>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-gallery">
+
+    <h3>Aucune photo téléchargée pour le moment</h3>
+
+    <a
+        href="{% url 'gallery:event_upload' event.slug %}"
+        class="upload-btn"
+    >
+        Télécharger des photos
+    </a>
+
+</div>
+
+{% endif %}
+
+{% if page_obj.paginator.num_pages > 1 %}
+
+<div class="pagination-wrapper" id="pagination-wrapper">
+
+    {% if page_obj.has_previous %}
+        <a
+            href="?page={{ page_obj.previous_page_number }}"
+            class="pagination-btn prev"
+        >
+            ← Précédent
+        </a>
+    {% endif %}
+
+    <span class="pagination-info">
+        Page {{ page_obj.number }}
+        /
+        {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a
+            href="?page={{ page_obj.next_page_number }}"
+            class="pagination-btn next"
+        >
+            Suivant →
+        </a>
+    {% endif %}
+
+</div>
+
+<div id="pagination-sentinel" class="pagination-sentinel"></div>
+
+{% endif %}

@@ -1,0 +1,60 @@
+{% extends "gallery/base.html" %}
+{% load static %}
+
+{% block title %}Mes Événements - La Maison Marvellous{% endblock %}
+
+{% block content %}
+<section class="admin-header">
+  <div class="container">
+    <h1 class="admin-title">Mes Événements</h1>
+    <p class="admin-subtitle">Gérez vos galeries photo et partagez-les avec vos clients</p>
+    <a href="{% url 'gallery:event_create' %}" class="btn btn-primary">
+      + Nouvel Événement
+    </a>
+  </div>
+</section>
+
+<section class="events-section">
+  <div class="container">
+    {% if events %}
+      <div class="events-grid">
+        {% for event in events %}
+        <div class="event-card">
+          <div class="event-thumbnail">
+            📸
+          </div>
+          <div class="event-content">
+            <h3 class="event-title">{{ event.name }}</h3>
+            <div class="event-meta">
+              {{ event.client_name }} • {{ event.event_date|date:"d/m/Y" }}
+            </div>
+            <div class="event-badges">
+              <span class="badge badge-secondary">{{ event.photo_count }} photos</span>
+              <span class="badge badge-success">{{ event.selected_count }} sélectionnées</span>
+            </div>
+            <div class="event-actions">
+              <a href="{% url 'gallery:event_detail' event.slug %}" class="btn">Ouvrir</a>
+              <a href="{% url 'gallery:event_gallery' event.slug %}" class="btn btn-outline">Galerie</a>
+              {% if event.access_token %}
+              <button class="btn btn-outline btn-copy-link" data-url="{{ request.scheme }}://{{ request.get_host }}{% url 'gallery:client_gallery' event.access_token %}">
+                Copier lien
+              </button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h3>Aucun événement encore</h3>
+        <p>Créez votre premier événement pour commencer à partager vos photos avec vos clients.</p>
+        <a href="{% url 'gallery:event_create' %}" class="btn btn-primary">
+          Créer mon premier événement
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

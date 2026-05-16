@@ -1,0 +1,51 @@
+{% extends "gallery/base.html" %}
+{% block title %}Créer un Événement - La Maison Marvellous{% endblock %}
+
+{% block content %}
+<section class="form-section">
+  <div class="container">
+    <div class="form-card">
+      <div class="form-card__header">
+        <div class="form-icon">📸</div>
+        <div>
+          <h2>Créer un Nouvel Événement</h2>
+          <p>Préparez votre galerie privée et partagez-la facilement avec votre client.</p>
+        </div>
+      </div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label for="id_name">Nom de l'événement</label>
+          {{ form.name }}
+          {% for error in form.name.errors %}
+            <p class="field-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div class="form-group">
+          <label for="id_client_name">Nom du client</label>
+          {{ form.client_name }}
+          {% for error in form.client_name.errors %}
+            <p class="field-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div class="form-group">
+          <label for="id_event_date">Date de l'événement</label>
+          {{ form.event_date }}
+          {% for error in form.event_date.errors %}
+            <p class="field-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--gold btn--lg">Créer l'Événement</button>
+          <a href="{% url 'gallery:event_list' %}" class="btn btn--white">Retour aux événements</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
