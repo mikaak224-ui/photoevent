@@ -6,3 +6,4 @@ services:
     plan: free
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
     startCommand: gunicorn gallery_project.wsgi:application --bind 0.0.0.0:$PORT
+    postDeployCommand: python manage.py migrate
